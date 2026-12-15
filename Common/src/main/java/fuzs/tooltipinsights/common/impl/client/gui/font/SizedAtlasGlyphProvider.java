@@ -2,7 +2,6 @@ package fuzs.tooltipinsights.common.impl.client.gui.font;
 
 import com.google.common.collect.ImmutableMap;
 import com.mojang.blaze3d.font.GlyphInfo;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import fuzs.tooltipinsights.common.impl.network.chat.contents.objects.SizedAtlasSprite;
@@ -10,6 +9,7 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GlyphSource;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.font.*;
 import net.minecraft.client.gui.font.glyphs.BakedGlyph;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -88,7 +88,7 @@ public class SizedAtlasGlyphProvider extends AtlasGlyphProvider {
             @Override
             public TextRenderable.Styled createGlyph(float x, float y, int color, int shadowColor, Style style, float boldOffset, float shadowOffset) {
                 return new Instance(SizedAtlasGlyphProvider.this.renderTypes,
-                        SizedAtlasGlyphProvider.this.atlas.getTextureView(),
+                        SizedAtlasGlyphProvider.this.atlas.getTexture().textureView(),
                         sprite,
                         x,
                         y,
@@ -144,7 +144,7 @@ public class SizedAtlasGlyphProvider extends AtlasGlyphProvider {
         }
 
         @Override
-        public RenderPipeline guiPipeline() {
+        public GuiPipeline guiPipeline() {
             return this.renderTypes.guiPipeline();
         }
 
